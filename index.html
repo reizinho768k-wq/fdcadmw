@@ -576,7 +576,7 @@ async function carregarPainelAdmin(manual = false) {
 
     // cada bloco é independente: se um falhar, os outros continuam
     const [m, r, k] = await Promise.allSettled([
-        api("manutencaom/0/status"),
+        api("manutencaoM/0/status"),
         api("revendedores"),
         api("usuariosT")
     ]);
@@ -737,15 +737,15 @@ async function toggleManutencao() {
     btn.disabled = true;
     try {
         // lê o valor real do servidor antes de inverter
-        const atual = await api("manutencaom/0/status");
+        const atual = await api("manutencaoM/0/status");
         const estavaAtiva = (atual === true || atual === "true");
         const novoStatus = estavaAtiva ? "false" : "true";
 
-        // PATCH cria o caminho manutencaom/0 caso ele ainda não exista no banco novo
-        await api("manutencaom/0", "PATCH", { status: novoStatus });
+        // PATCH cria o caminho manutencaoM/0 caso ele ainda não exista no banco novo
+        await api("manutencaoM/0", "PATCH", { status: novoStatus });
 
         // confirma lendo de volta, para ter certeza que gravou
-        const conferido = await api("manutencaom/0/status");
+        const conferido = await api("manutencaoM/0/status");
         const agoraAtiva = (conferido === true || conferido === "true");
 
         if (agoraAtiva !== !estavaAtiva) throw new Error("Valor não foi gravado");
